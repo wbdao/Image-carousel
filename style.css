@@ -1,0 +1,165 @@
+   :root {
+      --carousel-height: 56.25vw; /* 16:9 ratio = 9/16 * 100 */
+      --carousel-max-width: 1600px;
+      --control-size: 44px;
+      --dot-size: 10px;
+      --accent: #1e90ff;
+      --transition: 450ms cubic-bezier(.22,.61,.36,1);
+      --shadow: 0 6px 18px rgba(0,0,0,.15);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: #0f141a;
+      color: #e8eef5;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      max-width: var(--carousel-max-width);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #0b0f14;
+      outline: none;
+    }
+
+    /* Aspect ratio container */
+    .carousel-viewport {
+      position: relative;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9; /* modern browsers */
+    }
+    /* Fallback if aspect-ratio unsupported */
+    .carousel-viewport::before {
+      content: "";
+      display: block;
+      padding-top: 56.25%; /* 16:9 */
+    }
+
+    .carousel-track {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      transition: transform var(--transition);
+      will-change: transform;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      user-select: none;
+    }
+
+    .slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Gradient edges for nicer look */
+    .carousel::after,
+    .carousel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 40px; /* leave room for dots */
+      width: 110px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .carousel::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(11,15,20,0.85), rgba(11,15,20,0));
+    }
+    .carousel::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(11,15,20,0.85), rgba(11,15,20,0));
+    }
+
+    /* Controls */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: var(--control-size);
+      height: var(--control-size);
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(0,0,0,0.35);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 2;
+      backdrop-filter: blur(4px);
+      transition: background 150ms ease, transform 150ms ease, border-color 150ms ease;
+    }
+    .carousel-btn:hover,
+    .carousel-btn:focus-visible {
+      background: rgba(30, 144, 255, 0.6);
+      border-color: rgba(30,144,255,0.8);
+    }
+    .carousel-btn:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+    .carousel-btn.prev { left: 12px; }
+    .carousel-btn.next { right: 12px; }
+
+    .carousel-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* Dots */
+    .carousel-dots {
+      position: absolute;
+      left: 0; right: 0; bottom: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      padding: 8px 12px;
+    }
+    .dot {
+      width: var(--dot-size);
+      height: var(--dot-size);
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.2);
+      cursor: pointer;
+      padding: 0;
+      line-height: 0;
+      transition: transform 120ms ease, background 150ms ease, border-color 150ms ease;
+    }
+    .dot:hover,
+    .dot:focus-visible {
+      transform: scale(1.15);
+      border-color: var(--accent);
+    }
+    .dot[aria-current="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Reduce motion friendly */
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-track {
+        transition: none;
+      }
+    }

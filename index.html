@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image Carousel (Configurable Interval)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div
+    class="carousel"
+    tabindex="0"
+    aria-roledescription="carousel"
+    aria-label="Image carousel"
+    data-auto-interval="5000"  
+    data-autoplay="true"    
+  >
+    <div class="carousel-viewport">
+      <div class="carousel-track" aria-live="polite">
+        <div class="slide" data-index="0" aria-hidden="false">
+          <img src="https://picsum.photos/id/1015/1200/675" alt="Forest path class="  slid data-index="0" aria-hidden="true">
+        </div>
+        <div class="slide" data-index="1" aria-hidden="true">
+          <img src="https://picsum.photos/id/1025/1200/675" alt="Forest path class="slide data-index="1" aria-hidden="true">
+        </div>
+        <div class="slide" data-index="2" aria-hidden="true">
+          <img src="https://picsum.photos/id/1035/1200/675" alt="Forest path class=" slide data-index="2" aria-hidden="true">
+        </div>
+        <div class="slide" data-index="2" aria-hidden="true">
+          <img src="https://picsum.photos/id/1043/1200/675" alt="Forest path class=" slide data-index="3" aria-hidden="true">
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-btn prev" type="button" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+    </button>
+    <button class="carousel-btn next" type="button" aria-label="Next slide">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.59 16.59 1.41 1.41 6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+    </button>
+
+    <div class="carousel-dots" role="tablist" aria-label="Slide navigation"></div>
+  </div>
+<script src="./app.js"></script>
+</body>
+</html>
